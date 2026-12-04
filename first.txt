@@ -1,0 +1,585 @@
+
+# C Programming Notes – Integer Data Types
+## Embedded C & Firmware Development
+
+**Learning Track:** C Programming for Embedded Software Engineering  
+**Topic:** Integer Data Types, Signed & Unsigned Integers, Memory Size and Long Integers
+
+---
+
+# 1. Integer Data Types in C
+
+### Definition
+An integer data type is a fundamental data type in C used to store whole numbers without fractional or decimal parts.
+
+**Hindi Explanation:**  
+Integer data types ka use bina decimal wali numerical values store karne ke liye hota hai.
+
+Examples:
+- 10
+- 250
+- -100
+- 4095
+- 100000
+
+C provides different integer data types depending on the required range and memory size.
+
+| Data Type | Purpose |
+|---|---|
+| `short int` | Smaller-range integer |
+| `int` | Standard integer |
+| `long int` | Integer with at least the range of `int` |
+| `long long int` | Integer with at least the range of `long` |
+
+Integer types can also be signed or unsigned.
+
+# 2. Signed Integer
+
+### Definition
+A signed integer is an integer data type that can represent both positive and negative values, including zero.
+
+**Hindi Explanation:**  
+Signed integer mein hum positive, negative aur zero values store kar sakte hain.
+
+### Syntax
+
+```c
+signed int temperature = -10;
+```
+
+### Example
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    signed int motor_direction = -1;
+    signed int motor_direction2 = 1;
+
+    printf("Motor Direction 1: %d\n", motor_direction);
+    printf("Motor Direction 2: %d\n", motor_direction2);
+
+    return 0;
+}
+```
+
+### Output
+
+```text
+Motor Direction 1: -1
+Motor Direction 2: 1
+```
+
+### Embedded Application
+
+Signed integers can be useful for:
+- Motor direction representation
+- Temperature measurements
+- Positive and negative sensor readings
+- Position and movement calculations
+
+# 3. Unsigned Integer
+
+### Definition
+An unsigned integer is an integer data type that represents only non-negative values, including zero.
+
+**Hindi Explanation:**  
+Unsigned integer mein negative values store nahi hoti. Iska use tab hota hai jab humein sirf zero ya positive values ki zaroorat hoti hai.
+
+### Syntax
+
+```c
+unsigned int sensor_value = 100;
+```
+
+### Example
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned int sensor_value = 100;
+
+    printf("Sensor Value: %u\n", sensor_value);
+
+    return 0;
+}
+```
+
+### Output
+
+```text
+Sensor Value: 100
+```
+
+### Signed vs Unsigned
+
+| Feature | Signed Integer | Unsigned Integer |
+|---|---|---|
+| Negative values | Yes | No |
+| Zero | Yes | Yes |
+| Positive values | Yes | Yes |
+| Format specifier | `%d` | `%u` |
+
+### Embedded Application
+
+Unsigned integers are commonly used for:
+- ADC readings
+- Sensor counters
+- Digital input values
+- Memory addresses and sizes
+- Timer counters
+
+# 4. Unsigned Integer Underflow
+
+### Definition
+Unsigned integer arithmetic in C is performed modulo 2^N, where N is the number of value bits in the unsigned type.
+
+**Hindi Explanation:**  
+Unsigned integer ki value agar zero se neeche jaati hai, toh negative number store nahi hota. Result maximum value par wrap around karta hai.
+
+For an unsigned 32-bit integer:
+
+\[
+2^{32} = 4294967296
+\]
+
+Range:
+
+\[
+0 \text{ to } 4294967295
+\]
+
+### Example 1
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned int value = 100;
+
+    value = value - 150;
+
+    printf("Value: %u\n", value);
+
+    return 0;
+}
+```
+
+### Output (when unsigned int is 32-bit)
+
+```text
+Value: 4294967246
+```
+
+### Example 2
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned int value = 0;
+
+    value = value - 1;
+
+    printf("Value: %u\n", value);
+
+    return 0;
+}
+```
+
+### Output (when unsigned int is 32-bit)
+
+```text
+Value: 4294967295
+```
+
+**Important:** Unsigned underflow is defined modulo arithmetic. Signed integer overflow, in contrast, causes undefined behavior in C.
+
+### Embedded Application
+
+Unsigned underflow can cause problems in:
+- Timer calculations
+- Loop counters
+- Buffer indexing
+- Sensor data processing
+
+Always validate values before subtraction.
+
+# 5. Short Integer (`short int`)
+
+### Definition
+A short integer is an integer data type whose range is at least as large as the minimum range required by the C standard for `short int`.
+
+**Hindi Explanation:**  
+`short int` ka use relatively small-range integer values store karne ke liye hota hai.
+
+### Syntax
+
+```c
+short int value = 100;
+```
+
+### Example
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    short int temperature = 25;
+
+    printf("Temperature: %hd\n", temperature);
+
+    printf("Memory Size: %zu bytes\n", sizeof(temperature));
+
+    return 0;
+}
+```
+
+### Common Memory Size
+
+On common systems, `short int` is 2 bytes, but the exact size is implementation-dependent.
+
+### Format Specifier
+
+`%hd` – signed short integer.
+
+# 6. Unsigned Short Integer
+
+### Definition
+An unsigned short integer is an integer data type that stores only non-negative values within the range supported by `unsigned short int`.
+
+**Hindi Explanation:**  
+Jab humein small-range positive values store karni hoti hain aur negative values ki zaroorat nahi hoti, tab `unsigned short int` use kar sakte hain.
+
+### Syntax
+
+```c
+unsigned short int adc_value = 4095;
+```
+
+### Example 1 – Counter
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned short int value = 500;
+
+    value = value + 100;
+
+    printf("Counter: %hu\n", value);
+
+    return 0;
+}
+```
+
+### Output
+
+```text
+Counter: 600
+```
+
+### Example 2 – Voltage Measurement
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned short int voltage = 12400;
+
+    printf("Voltage: %hu mV\n", voltage);
+
+    return 0;
+}
+```
+
+### Output
+
+```text
+Voltage: 12400 mV
+```
+
+### Example 3 – ADC Value
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned short int adc_value = 4095;
+
+    printf("ADC Reading: %hu\n", adc_value);
+
+    printf("Memory Size: %zu bytes\n", sizeof(adc_value));
+
+    return 0;
+}
+```
+
+### Output (common system)
+
+```text
+ADC Reading: 4095
+Memory Size: 2 bytes
+```
+
+### Embedded Application
+
+- ADC sensor readings
+- Voltage measurements
+- Small positive counters
+- Digital sensor data
+
+**Note:** A 12-bit ADC produces values from 0 to 4095. An unsigned 16-bit integer can hold these values.
+
+# 7. sizeof() Operator
+
+### Definition
+The `sizeof` operator in C determines the memory size, in bytes, occupied by a data type or object.
+
+**Hindi Explanation:**  
+`sizeof()` se hum pata karte hain ki koi variable ya data type memory mein kitne bytes occupy kar raha hai.
+
+### Syntax
+
+```c
+sizeof(variable);
+```
+
+or
+
+```c
+sizeof(data_type);
+```
+
+### Example
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned short int adc_value = 4095;
+
+    printf("Value: %hu\n", adc_value);
+
+    printf("Memory Size: %zu bytes\n", sizeof(adc_value));
+
+    return 0;
+}
+```
+
+### Important Points
+
+- `sizeof` returns a value of type `size_t`.
+- `%zu` is the correct `printf` format specifier for `size_t`.
+- Memory sizes can vary across platforms and compilers.
+
+# 8. Long Integer (`long int`)
+
+### Definition
+A long integer is a signed integer type that provides at least the range required for a standard `int` type.
+
+**Hindi Explanation:**  
+`long int` ka use larger integer values store karne ke liye kiya ja sakta hai. Iska exact size platform aur compiler par depend karta hai.
+
+### Syntax
+
+```c
+long int distance = 250000L;
+```
+
+Short form:
+
+```c
+long distance = 250000L;
+```
+
+Both declarations are valid.
+
+### Format Specifier
+
+`%ld` – signed long integer.
+
+### Example
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    long int distance = 250000L;
+
+    printf("Distance: %ld mm\n", distance);
+
+    printf("Memory Size: %zu bytes\n", sizeof(distance));
+
+    return 0;
+}
+```
+
+### Output (typical Windows GCC)
+
+```text
+Distance: 250000 mm
+Memory Size: 4 bytes
+```
+
+### Important: Platform Dependency
+
+| Platform / Data Model | Typical `long int` Size |
+|---|---:|
+| Windows 64-bit (LLP64) | 4 bytes |
+| Linux 64-bit (LP64) | 8 bytes |
+
+Never assume that `long int` is always 8 bytes.
+
+### Embedded Applications
+
+- Large machine counters
+- Distance measurements
+- Operating time calculations
+- Large integer calculations
+
+# 9. Integer Format Specifiers – Revision
+
+| Data Type | printf Format Specifier |
+|---|---|
+| `int` | `%d` |
+| `signed int` | `%d` |
+| `unsigned int` | `%u` |
+| `short int` | `%hd` |
+| `unsigned short int` | `%hu` |
+| `long int` | `%ld` |
+| `unsigned long int` | `%lu` |
+| `long long int` | `%lld` |
+| `unsigned long long int` | `%llu` |
+| `size_t` | `%zu` |
+
+# 10. Important Memory Concepts
+
+### Byte
+A byte is a unit of memory storage consisting of 8 bits on standard modern C platforms.
+
+### Bit
+A bit is the smallest unit of digital information and can represent either 0 or 1.
+
+\[
+1 \text{ Byte} = 8 \text{ Bits}
+\]
+
+For an unsigned integer with N bits:
+
+\[
+Range = 0 \text{ to } (2^N - 1)
+\]
+
+For a signed integer using the common two's-complement representation:
+
+\[
+Range = -2^{N-1} \text{ to } (2^{N-1}-1)
+\]
+
+# 11. Embedded C Connection
+
+Integer data types are important in firmware because microcontrollers process sensor readings, timer values, counters, registers and communication data.
+
+Examples:
+
+| Embedded Component | Possible Data Type |
+|---|---|
+| 12-bit ADC reading | `uint16_t` |
+| 8-bit sensor data | `uint8_t` |
+| 32-bit timer counter | `uint32_t` |
+| Signed temperature | `int16_t` |
+| Motor direction | `int` or an enum |
+
+For professional embedded development, fixed-width integer types from `<stdint.h>` are especially useful.
+
+Examples:
+
+```c
+#include <stdint.h>
+
+uint8_t sensor_data = 100;
+uint16_t adc_value = 4095;
+uint32_t timer_count = 100000;
+int16_t temperature = -20;
+```
+
+We will study fixed-width integer types in a later lesson.
+
+# 12. Interview Questions
+
+**Q1. What is the difference between signed and unsigned integers?**
+
+Signed integers can represent negative and positive values. Unsigned integers represent only non-negative values.
+
+**Q2. What happens when an unsigned integer is decremented below zero?**
+
+It wraps around according to modulo arithmetic.
+
+**Q3. Is `long int` always 8 bytes?**
+
+No. Its size depends on the platform and data model.
+
+**Q4. Which format specifier is used for unsigned int?**
+
+`%u`
+
+**Q5. Which format specifier is used for long int?**
+
+`%ld`
+
+**Q6. What is the purpose of `sizeof()`?**
+
+It returns the size of a type or object in bytes.
+
+**Q7. Why are unsigned integer types useful in embedded systems?**
+
+They are useful for non-negative values such as ADC readings, counters and register data.
+
+**Q8. What is the range of a 12-bit ADC?**
+
+0 to 4095.
+
+**Q9. Why is `%zu` used with `sizeof()`?**
+
+Because `sizeof()` returns a value of type `size_t`.
+
+**Q10. What is the difference between `short int` and `long int`?**
+
+They have different minimum ranges, and their actual sizes depend on the implementation.
+
+---
+
+# 13. Learning Progress
+
+- [x] Integer data type introduction
+- [x] Signed integer
+- [x] Unsigned integer
+- [x] Unsigned integer underflow
+- [x] Short integer
+- [x] Unsigned short integer
+- [x] `sizeof()` operator
+- [x] Integer format specifiers
+- [x] Long integer – theory introduced
+- [ ] Long integer – practical assignments
+- [ ] Unsigned long integer
+- [ ] Long long integer
+- [ ] Fixed-width integer types (`stdint.h`)
+- [ ] Integer Data Types – complete revision and practice
+
+**Next Topic:** Long Integer Practical Exercises, followed by `unsigned long int`.
+
+---
+
+**Learning Goal:** Build a strong foundation in C programming for Embedded Software and Firmware Engineering.
