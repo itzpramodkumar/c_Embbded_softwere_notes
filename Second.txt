@@ -1,0 +1,728 @@
+# 14. Unsigned Long Integer (`unsigned long int`)
+
+### Definition
+
+An unsigned long integer is an integer data type in C that represents only non-negative whole numbers and provides at least the range of the corresponding signed `long int` type.
+
+**Hindi Explanation:**
+
+`unsigned long int` ka use large positive integer values aur zero store karne ke liye hota hai. Ismein negative values store nahi kar sakte.
+
+### Syntax
+
+```c
+unsigned long int product_count = 5000000UL;
+```
+
+Short form:
+
+```c
+unsigned long product_count = 5000000UL;
+```
+
+Both declarations are valid.
+
+### Format Specifier
+
+`%lu` – unsigned long integer.
+
+### What is `UL`?
+
+```c
+5000000UL
+```
+
+- `U` = Unsigned
+- `L` = Long
+- `UL` = Unsigned Long Integer Constant
+
+### Example – Industrial Product Counter
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned long int product_count = 2500000UL;
+
+    printf("Product Count: %lu\n", product_count);
+
+    printf("Memory Size: %zu bytes\n",
+           sizeof(product_count));
+
+    return 0;
+}
+```
+
+### Output (typical Windows GCC)
+
+```text
+Product Count: 2500000
+Memory Size: 4 bytes
+```
+
+### Memory Size
+
+| Platform / Data Model | Typical Size |
+|---|---:|
+| Windows 64-bit (LLP64) | 4 bytes |
+| Linux 64-bit (LP64) | 8 bytes |
+
+**Note:** `unsigned long int` ka exact size platform-dependent hota hai.
+
+### Embedded Applications
+
+- Industrial product counters
+- Machine operating counters
+- Timer and event counting
+- Accumulated sensor readings
+- Large integer calculations
+
+---
+
+# 15. Long Long Integer (`long long int`)
+
+### Definition
+
+A long long integer is a signed integer data type in C that provides a minimum width of 64 bits and can represent very large positive and negative integer values.
+
+**Hindi Explanation:**
+
+Jab humein bahut large positive aur negative integer values store karni hoti hain, tab `long long int` use karte hain.
+
+### Syntax
+
+```c
+long long int operating_cycles = 9000000000LL;
+```
+
+Short form:
+
+```c
+long long operating_cycles = 9000000000LL;
+```
+
+Both declarations are valid.
+
+### Memory Size and Range
+
+Minimum width: 64 bits (8 bytes on systems with 8-bit bytes).
+
+For a 64-bit signed integer:
+
+\[
+Range = -2^{63} \text{ to } 2^{63}-1
+\]
+
+Minimum value:
+
+```text
+-9223372036854775808
+```
+
+Maximum value:
+
+```text
+9223372036854775807
+```
+
+### Format Specifier
+
+`%lld` – signed long long integer.
+
+### What is `LL`?
+
+```c
+9000000000LL
+```
+
+`LL` identifies a long long integer constant.
+
+### Example – Industrial Operating Cycles
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    long long int operating_cycles = 9000000000LL;
+
+    printf("Operating Cycles: %lld\n", operating_cycles);
+
+    printf("Memory Size: %zu bytes\n",
+           sizeof(operating_cycles));
+
+    return 0;
+}
+```
+
+### Output
+
+```text
+Operating Cycles: 9000000000
+Memory Size: 8 bytes
+```
+
+### Embedded Applications
+
+- Large event counters
+- Long-duration calculations
+- High-resolution timestamps
+- Large accumulated measurements
+- Energy consumption calculations
+
+**Important:** 64-bit arithmetic can be more expensive on 8-bit and 16-bit microcontrollers. Use it when the application requires its range or precision.
+
+---
+
+# 16. Unsigned Long Long Integer (`unsigned long long int`)
+
+### Definition
+
+An unsigned long long integer is an integer data type in C that stores only non-negative whole numbers and provides a minimum width of 64 bits.
+
+**Hindi Explanation:**
+
+Jab humein bahut badi positive integer values store karni hoti hain aur negative values ki zaroorat nahi hoti, tab `unsigned long long int` use karte hain.
+
+### Syntax
+
+```c
+unsigned long long int total_count = 10000000000ULL;
+```
+
+Short form:
+
+```c
+unsigned long long total_count = 10000000000ULL;
+```
+
+Both declarations are valid.
+
+### Memory Size and Range
+
+Minimum width: 64 bits.
+
+For a 64-bit unsigned integer:
+
+\[
+Range = 0 \text{ to } 2^{64}-1
+\]
+
+Maximum value:
+
+```text
+18446744073709551615
+```
+
+### Format Specifier
+
+`%llu` – unsigned long long integer.
+
+### What is `ULL`?
+
+```c
+10000000000ULL
+```
+
+- `U` = Unsigned
+- `LL` = Long Long
+- `ULL` = Unsigned Long Long Integer Constant
+
+### Example – Large Production Counter
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned long long int total_products = 10000000000ULL;
+
+    printf("Total Products: %llu\n", total_products);
+
+    printf("Memory Size: %zu bytes\n",
+           sizeof(total_products));
+
+    return 0;
+}
+```
+
+### Output
+
+```text
+Total Products: 10000000000
+Memory Size: 8 bytes
+```
+
+### Embedded Applications
+
+- Large event counters
+- High-resolution timestamps
+- Large accumulated values
+- Long-term data processing
+- Energy and power consumption calculations
+
+---
+
+# 17. Fixed-Width Integer Types (`stdint.h`)
+
+### Definition
+
+Fixed-width integer types are integer types provided by the C standard library header `<stdint.h>` that specify an exact number of bits, when supported by the implementation.
+
+**Hindi Explanation:**
+
+Traditional integer types jaise `int`, `short` aur `long` ka exact size alag-alag platforms par different ho sakta hai.
+
+Embedded development mein humein kai baar exactly 8-bit, 16-bit, 32-bit ya 64-bit data chahiye hota hai.
+
+Isliye hum `<stdint.h>` header file use karte hain.
+
+### Header File
+
+```c
+#include <stdint.h>
+```
+
+### Important Fixed-Width Integer Types
+
+| Data Type | Width | Range |
+|---|---:|---|
+| `int8_t` | 8-bit | -128 to 127 |
+| `uint8_t` | 8-bit | 0 to 255 |
+| `int16_t` | 16-bit | -32,768 to 32,767 |
+| `uint16_t` | 16-bit | 0 to 65,535 |
+| `int32_t` | 32-bit | -2,147,483,648 to 2,147,483,647 |
+| `uint32_t` | 32-bit | 0 to 4,294,967,295 |
+| `int64_t` | 64-bit | -2⁶³ to 2⁶³ - 1 |
+| `uint64_t` | 64-bit | 0 to 2⁶⁴ - 1 |
+
+**Note:** Exact-width types are optional in the C standard. They are defined by an implementation only when it supports the exact width.
+
+### Understanding the Naming Convention
+
+Example:
+
+```c
+uint16_t adc_value = 4095;
+```
+
+Breakdown:
+
+- `u` = Unsigned
+- `int` = Integer
+- `16` = 16 bits
+- `_t` = Type name suffix
+
+Similarly:
+
+- `uint8_t` = Unsigned 8-bit integer
+- `uint32_t` = Unsigned 32-bit integer
+- `int16_t` = Signed 16-bit integer
+
+### Example 1 – 8-bit Sensor Data
+
+```c
+#include <stdio.h>
+#include <stdint.h>
+
+int main(void)
+{
+    uint8_t sensor_data = 200;
+
+    printf("Sensor Data: %u\n",
+           (unsigned int)sensor_data);
+
+    printf("Memory Size: %zu bytes\n",
+           sizeof(sensor_data));
+
+    return 0;
+}
+```
+
+### Example 2 – ADC Reading
+
+```c
+#include <stdio.h>
+#include <stdint.h>
+
+int main(void)
+{
+    uint16_t adc_value = 4095;
+
+    printf("ADC Reading: %u\n",
+           (unsigned int)adc_value);
+
+    printf("Memory Size: %zu bytes\n",
+           sizeof(adc_value));
+
+    return 0;
+}
+```
+
+### Example 3 – Industrial Timer
+
+```c
+#include <stdio.h>
+#include <stdint.h>
+
+int main(void)
+{
+    uint32_t timer_count = 1000000;
+
+    timer_count = timer_count + 500000;
+
+    printf("Timer Count: %u\n",
+           (unsigned int)timer_count);
+
+    printf("Memory Size: %zu bytes\n",
+           sizeof(timer_count));
+
+    return 0;
+}
+```
+
+### Example 4 – Signed Temperature
+
+```c
+#include <stdio.h>
+#include <stdint.h>
+
+int main(void)
+{
+    int16_t temperature = -25;
+
+    printf("Temperature: %d\n",
+           (int)temperature);
+
+    printf("Memory Size: %zu bytes\n",
+           sizeof(temperature));
+
+    return 0;
+}
+```
+
+### Embedded Applications
+
+| Embedded Component | Suitable Data Type |
+|---|---|
+| 8-bit sensor data | `uint8_t` |
+| 12-bit ADC reading | `uint16_t` |
+| 16-bit sensor value | `int16_t` |
+| 32-bit timer counter | `uint32_t` |
+| Large signed calculation | `int64_t` |
+
+**Important:** Fixed-width integer types are especially useful when working with microcontroller registers, ADC, GPIO, timers and communication protocols.
+
+---
+
+# 18. Integer Overflow and Underflow
+
+## 18.1 Integer Overflow
+
+### Definition
+
+Integer overflow occurs when an arithmetic operation produces a value that exceeds the maximum representable value of an integer data type.
+
+**Hindi Explanation:**
+
+Jab kisi variable ki maximum capacity se zyada value result mein aati hai, tab integer overflow situation hoti hai.
+
+### Example – 8-bit Unsigned Integer
+
+`uint8_t` ki range:
+
+\[
+0 \text{ to } 255
+\]
+
+Maximum value = 255.
+
+Ab agar hum 255 mein 1 add karte hain:
+
+\[
+255+1=256
+\]
+
+Lekin `uint8_t` maximum 255 hi store kar sakta hai.
+
+Unsigned arithmetic modulo 256 ke according wrap around karegi:
+
+\[
+256 \bmod 256=0
+\]
+
+### Practical Example
+
+```c
+#include <stdio.h>
+#include <stdint.h>
+
+int main(void)
+{
+    uint8_t value = 255;
+
+    value = value + 1;
+
+    printf("Value: %u\n", (unsigned int)value);
+
+    return 0;
+}
+```
+
+### Output
+
+```text
+Value: 0
+```
+
+### Understanding Overflow
+
+```text
+uint8_t maximum value = 255
+
+255 + 1 = 256
+
+256 cannot be represented in uint8_t
+
+Result after conversion = 0
+```
+
+**Important C Concept:**
+
+`uint8_t` values are generally promoted to `int` before arithmetic. The arithmetic result is converted back to `uint8_t`, producing the wraparound.
+
+Unsigned integer conversion follows modulo arithmetic.
+
+---
+
+## 18.2 Integer Underflow
+
+### Definition
+
+Integer underflow occurs when an arithmetic operation produces a value below the minimum representable value of an integer data type.
+
+**Hindi Explanation:**
+
+Jab kisi variable ki minimum range se bhi chhoti value result mein aati hai, tab underflow situation hoti hai.
+
+### Example – 8-bit Unsigned Integer
+
+`uint8_t` ki range:
+
+\[
+0 \text{ to } 255
+\]
+
+Agar hum zero mein se 1 subtract karte hain:
+
+\[
+0-1=-1
+\]
+
+Lekin unsigned 8-bit integer negative value represent nahi kar sakta.
+
+Unsigned modulo arithmetic ke according:
+
+\[
+(-1)\bmod 256=255
+\]
+
+### Practical Example
+
+```c
+#include <stdio.h>
+#include <stdint.h>
+
+int main(void)
+{
+    uint8_t value = 0;
+
+    value = value - 1;
+
+    printf("Value: %u\n", (unsigned int)value);
+
+    return 0;
+}
+```
+
+### Output
+
+```text
+Value: 255
+```
+
+---
+
+## 18.3 Signed vs Unsigned Overflow
+
+| Feature | Unsigned Integer | Signed Integer |
+|---|---|---|
+| Example type | `uint8_t` | `int8_t` |
+| Range | 0 to 255 | -128 to 127 |
+| Overflow behavior | Defined modulo conversion | Undefined behavior |
+| Predictable wraparound | Yes | No |
+
+**Very Important:**
+
+Unsigned integer arithmetic wraps around according to modulo arithmetic.
+
+Signed integer overflow in C causes undefined behavior. Therefore, we must never rely on signed overflow to wrap around.
+
+### Signed Overflow Example – Do Not Execute as a Wraparound Test
+
+```c
+#include <stdint.h>
+
+int main(void)
+{
+    int8_t value = 127;
+
+    value++;
+
+    return 0;
+}
+```
+
+`int8_t` cannot represent 128. This causes signed integer overflow, which is undefined behavior in C.
+
+---
+
+## 18.4 Real Embedded Firmware Example – Product Counter
+
+Imagine karo ek industrial machine products count kar rahi hai.
+
+```c
+#include <stdio.h>
+#include <stdint.h>
+
+int main(void)
+{
+    uint8_t product_count = 255;
+
+    product_count++;
+
+    printf("Product Count: %u\n",
+           (unsigned int)product_count);
+
+    return 0;
+}
+```
+
+### Output
+
+```text
+Product Count: 0
+```
+
+Yahan machine ka counter 255 ke baad zero ho jayega.
+
+Agar actual machine 256 products manufacture kar chuki hai, toh counter galat reading show karega.
+
+This can become a serious firmware logic bug.
+
+### How to Prevent Integer Overflow?
+
+1. Choose the correct integer data type.
+2. Check the maximum and minimum allowed values.
+3. Validate values before arithmetic operations.
+4. Use larger integer types when required.
+5. Test boundary conditions during firmware development.
+
+Example:
+
+```c
+#include <stdio.h>
+#include <stdint.h>
+
+int main(void)
+{
+    uint16_t product_count = 255;
+
+    product_count++;
+
+    printf("Product Count: %u\n",
+           (unsigned int)product_count);
+
+    return 0;
+}
+```
+
+Here, `uint16_t` can safely represent 256.
+
+### Embedded Applications Where Overflow and Underflow Matter
+
+- Timer calculations
+- Loop counters
+- ADC data processing
+- Buffer indexing
+- Sensor measurements
+- Communication packet counters
+- Motor control calculations
+- Memory management
+
+---
+
+# 19. Interview Questions – Overflow and Underflow
+
+**Q1. What is integer overflow?**
+
+Integer overflow occurs when an arithmetic result exceeds the maximum value representable by a data type.
+
+**Q2. What is integer underflow?**
+
+Integer underflow occurs when an arithmetic result goes below the minimum representable value of a data type.
+
+**Q3. Why does `uint8_t` wrap around after 255?**
+
+Because unsigned integer conversion follows modulo 2⁸ arithmetic.
+
+**Q4. What happens when `uint8_t` value 255 is incremented by 1?**
+
+The result becomes 0 after conversion back to `uint8_t`.
+
+**Q5. What happens when `uint8_t` value 0 is decremented by 1?**
+
+The result becomes 255 after conversion back to `uint8_t`.
+
+**Q6. Why is signed integer overflow undefined in C?**
+
+The C standard does not define a predictable result for signed integer overflow.
+
+**Q7. How can integer overflow be prevented in embedded firmware?**
+
+By selecting suitable data types, validating input ranges and checking arithmetic boundaries.
+
+**Q8. Why are fixed-width integer types important in embedded systems?**
+
+They provide explicitly specified integer widths, which are useful for registers, sensors and communication protocols.
+
+---
+
+# 20. Integer Data Types – Updated Learning Progress
+
+- [x] Integer data type introduction
+- [x] Signed integer
+- [x] Unsigned integer
+- [x] Unsigned integer underflow
+- [x] Short integer
+- [x] Unsigned short integer
+- [x] `sizeof()` operator
+- [x] Integer format specifiers
+- [x] Long integer – theory
+- [x] Unsigned long integer – theory
+- [x] Long long integer – theory
+- [x] Unsigned long long integer – theory
+- [x] Fixed-width integer types (`stdint.h`)
+- [x] Integer overflow
+- [x] Integer underflow
+- [ ] Practical exercises for all integer types
+- [ ] Integer type conversions
+- [ ] Integer promotions
+- [ ] Complete chapter revision and assessment
+
+**Next Topic:** Integer Type Conversion and Type Casting in C.
+
+---
+
+**Learning Goal:** Develop a strong understanding of integer data types, memory representation, range, overflow and underflow for Embedded C and Firmware Engineering.
